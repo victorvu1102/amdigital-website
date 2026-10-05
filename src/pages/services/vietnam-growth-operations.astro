@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/seo/Breadcrumbs.astro';
+
+const operatingAreas = [
+  { number:'01', title:'Market and audience intelligence', copy:'Vietnamese customer research, competitor analysis, audience segmentation and a practical view of local demand.' },
+  { number:'02', title:'Positioning and localization', copy:'Market-specific value propositions, Vietnamese messaging, campaign angles and customer journeys that feel locally relevant.' },
+  { number:'03', title:'Channel and campaign operations', copy:'Paid media, creators, search, marketplaces and conversion work managed as one connected growth programme.' },
+  { number:'04', title:'Growth infrastructure', copy:'Analytics, dashboards, CRM workflows and documentation that give regional teams a clear view of the operation.' },
+  { number:'05', title:'Ongoing optimization', copy:'Creative testing, channel management, budget decisions and monthly recommendations for the next growth stage.' },
+];
+
+const process = [
+  { number:'01', title:'Diagnose', copy:'Assess the product, audience, existing assets, commercial goals and readiness for Vietnam.', output:'Opportunity map and entry priorities' },
+  { number:'02', title:'Localize', copy:'Adapt the positioning, messaging, channel strategy and customer journey for Vietnamese audiences.', output:'Localized growth and launch plan' },
+  { number:'03', title:'Launch', copy:'Build the campaigns, content, creator operation, tracking and reporting infrastructure.', output:'Live campaigns and market feedback' },
+  { number:'04', title:'Operate', copy:'Manage execution, analyse performance and improve the channel and creative mix.', output:'A repeatable growth operation' },
+];
+
+const faqs = [
+  { question:'Do we need a legal entity in Vietnam before working with AM Digital?', answer:'Not necessarily for initial research, localization and campaign planning. Local sales, employment, payments and regulated-product activity may require legal or tax advice. AM Digital focuses on marketing and growth operations and can work alongside your appointed advisers.' },
+  { question:'Can you work with our regional or global marketing team?', answer:'Yes. We can operate as the Vietnam execution layer inside your existing workflow, reporting structure and approval process.' },
+  { question:'Do you create Vietnamese-language content?', answer:'Yes. We localize messaging and coordinate Vietnamese content based on the audience, platform and campaign objective—not simply word-for-word translation.' },
+  { question:'Which channels can you operate?', answer:'Depending on the product and audience, the mix may include Meta, TikTok, Google, Zalo, YouTube, creators, marketplaces, SEO, AEO, email and CRM workflows.' },
+  { question:'How quickly can we launch?', answer:'A focused market-entry sprint can normally move from strategy to initial live campaigns in four to six weeks. More complex or regulated categories may require additional preparation.' },
+  { question:'Will we own the accounts and campaign assets?', answer:'Yes. We structure the operation so the client retains access to the relevant accounts, assets, campaign data and operating documentation.' },
+];
+
+const schema = [
+  { '@context':'https://schema.org', '@type':'Service', name:'Vietnam Growth Operations', description:'Local growth operations for international companies entering and scaling in Vietnam.', serviceType:'Growth operations and Vietnam market entry', areaServed:{'@type':'Country',name:'Vietnam'}, provider:{'@type':'Organization','@id':new URL('/#organization',Astro.site).toString()} },
+  { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:faqs.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}})) },
+];
+---
+
+<BaseLayout title="Vietnam Growth Operations for Global Companies" description="Launch and grow in Vietnam with a local operations team managing strategy, localization, campaigns, creators, analytics and reporting." {schema}>
+  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Services',href:'/services/'},{label:'Vietnam Growth Operations',href:'/services/vietnam-growth-operations/'}]} />
+  <article class="vgo-page">
+    <header class="hero" aria-labelledby="vgo-title">
+      <div class="hero-ghost" aria-hidden="true">VIET<br />NAM</div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Vietnam growth operations</p>
+          <h1 id="vgo-title">Enter Vietnam with an operation built to execute.</h1>
+          <p>AM Digital becomes your local growth operations team—localizing the strategy, launching the right channels and managing campaigns, creators and reporting.</p>
+          <div class="hero-actions"><a class="button button--green" href="/contact/">Plan your Vietnam entry</a><a class="text-link" href="#operating-model">See how we operate</a></div>
+        </div>
+        <figure class="hero-visual"><img src="/images/am-market-entry.webp" width="1536" height="1024" alt="AM Digital team planning a Vietnam market-entry campaign" fetchpriority="high" /><figcaption><span>Local knowledge</span><span>Global reporting</span><span>Full execution</span></figcaption></figure>
+      </div>
+    </header>
+
+    <section class="proof-strip" aria-label="AM Digital Vietnam credentials"><div class="container"><span>Operating in Vietnam since 2015</span><span>Local execution</span><span>Global campaign standards</span><span>Ecommerce · SaaS · Tech · Apps</span></div></section>
+
+    <section class="positioning section" aria-labelledby="positioning-title"><div class="container positioning-grid">
+      <div><p class="eyebrow">More than market entry</p><h2 id="positioning-title">Vietnam is not a translation project.</h2></div>
+      <div><p class="lead">It is a new growth operation.</p><p>Customer behaviour, platforms, creators, buying journeys and commercial expectations work differently here. We turn your global strategy into a locally executable operation without losing the standards, visibility and accountability your regional team requires.</p></div>
+    </div></section>
+
+    <section class="friction" aria-labelledby="friction-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">What slows market entry down</p><h2 id="friction-title">The gaps between a global plan and local growth.</h2></div>
+      <div class="friction-grid">
+        <article><span>01</span><h3>Limited local knowledge</h3><p>The product is clear, but the Vietnamese discovery and buying journey is not.</p></article>
+        <article><span>02</span><h3>The wrong channel mix</h3><p>Channels that perform elsewhere may play a different role in Vietnam.</p></article>
+        <article><span>03</span><h3>Translated messaging</h3><p>Literal translation rarely reflects local motivations, context or platform behaviour.</p></article>
+        <article><span>04</span><h3>Fragmented execution</h3><p>Separate agencies, creators and reports make speed and ownership difficult.</p></article>
+      </div>
+    </div></section>
+
+    <section class="operation section" aria-labelledby="operation-title"><div class="container">
+      <div class="operation-intro"><div><p class="eyebrow">One local operating team</p><h2 id="operation-title">From market readiness to ongoing growth.</h2></div><p>Strategy, execution and measurement sit inside one accountable operating rhythm.</p></div>
+      <div class="operation-list">{operatingAreas.map(item=><article><span>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
+    </div></section>
+
+    <section id="operating-model" class="process" aria-labelledby="process-title"><div class="container">
+      <div class="process-head"><p class="eyebrow">How we operate</p><h2 id="process-title">A clear path from market question to scalable operation.</h2></div>
+      <ol>{process.map(item=><li><span class="step-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p><strong>{item.output}</strong></div></li>)}</ol>
+    </div></section>
+
+    <section class="ownership section" aria-labelledby="ownership-title"><div class="container ownership-grid">
+      <div class="ownership-copy"><p class="eyebrow">What your team receives</p><h2 id="ownership-title">One accountable operation. Not a collection of suppliers.</h2><ul><li>A dedicated local operations lead</li><li>Vietnamese market and audience insight</li><li>Localized campaign strategy</li><li>Channel setup and daily execution</li><li>Creator and production coordination</li><li>Weekly monitoring and monthly reporting</li><li>Shared workflows and documentation</li><li>Ownership of campaign assets and data</li></ul></div>
+      <figure><img src="/images/service-growth-operations.webp" width="1536" height="1024" alt="Growth operations team reviewing campaign performance" loading="lazy" /><figcaption><span>PLAN</span><span>RUN</span><span>READ</span></figcaption></figure>
+    </div></section>
+
+    <section class="fit" aria-labelledby="fit-title"><div class="container fit-grid">
+      <div><p class="eyebrow">Who this is for</p><h2 id="fit-title">Built for international companies that need local execution.</h2></div>
+      <ul><li>Ecommerce and DTC brands entering Vietnam</li><li>SaaS and technology companies building local demand</li><li>Apps seeking Vietnamese user acquisition</li><li>B2B companies developing a Vietnam pipeline</li><li>Regional teams without a full Vietnam operation</li><li>Companies fixing fragmented local execution</li></ul>
+    </div></section>
+
+    <section class="case-proof" aria-labelledby="case-proof-title"><div class="case-word" aria-hidden="true">LOCAL</div><div class="container case-grid">
+      <div class="case-logo"><img src="/partners/speak.svg" width="188" height="128" alt="Speak" loading="lazy" /></div>
+      <div><p class="eyebrow">Local expertise, regional value</p><h2 id="case-proof-title">From Vietnam execution to a wider regional partnership.</h2><p>Speak engaged AM Digital as a local partner for its Vietnam creator campaign. Following the Vietnam work, AM Digital became an ongoing sourcing partner supporting influencer marketing across Brazil, Japan, Taiwan, Hong Kong and Korea.</p><a href="/case-studies/speak-ai/">Read the Speak case study</a></div>
+    </div></section>
+
+    <section class="engagement section" aria-labelledby="engagement-title"><div class="container">
+      <div class="section-head"><p class="eyebrow">Start at the right depth</p><h2 id="engagement-title">Choose the operating model your market stage needs.</h2></div>
+      <div class="engagement-grid"><article><span>01 · Sprint</span><h3>Vietnam Market Entry Sprint</h3><p>Validate the market, localize the strategy and launch an initial campaign.</p><strong>Typical timeline: 4–6 weeks</strong></article><article class="featured"><span>02 · Embedded</span><h3>Vietnam Growth Operations</h3><p>An ongoing local team running campaigns, experiments, analytics and reporting.</p><strong>Typical engagement: Monthly</strong></article><article><span>03 · Specialist</span><h3>Execution Support</h3><p>Deeper local support in creators, paid campaigns or search visibility.</p><strong>Built around your existing team</strong></article></div>
+    </div></section>
+
+    <section class="faq" aria-labelledby="faq-title"><div class="container faq-grid"><div><p class="eyebrow">Common questions</p><h2 id="faq-title">Straight answers before you enter the market.</h2></div><div class="faq-list">{faqs.map((item,index)=><details open={index===0}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></div></section>
+
+    <section class="final-cta" aria-labelledby="final-title"><div class="cta-word" aria-hidden="true">VIETNAM</div><img src="/images/am-green-ribbon-v2.webp" width="1800" height="600" alt="" loading="lazy" /><div class="container"><p class="eyebrow">Build your Vietnam operation</p><h2 id="final-title">Ready to enter Vietnam with a team that knows the market?</h2><p>Tell us about your product, target customer and growth goals. We’ll identify the most practical route into the market.</p><a class="button" href="/contact/">Plan your Vietnam entry</a></div></section>
+  </article>
+</BaseLayout>
+
+<style>
+  .vgo-page{background:var(--white)}.hero{position:relative;min-height:44rem;overflow:hidden;background:linear-gradient(120deg,#eef9f2 0%,#fff 66%)}.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.92fr) minmax(25rem,1.08fr);gap:clamp(2rem,6vw,6rem);align-items:center;min-height:44rem;padding-block:clamp(4rem,8vw,7rem)}.hero-copy{max-width:43rem}.hero-copy .eyebrow{color:var(--green)}.hero h1{margin:1rem 0 1.5rem;font-size:clamp(4rem,7.2vw,7.6rem);line-height:.86}.hero-copy>p:not(.eyebrow){max-width:40rem;color:var(--muted);font-size:clamp(1.05rem,1.5vw,1.3rem)}.hero-actions{display:flex;align-items:center;gap:1.5rem;margin-top:2rem}.text-link{color:var(--green-dark);font-weight:800;text-decoration:none}.hero-visual{position:relative;margin:0;height:34rem}.hero-visual img{width:100%;height:100%;object-fit:cover;box-shadow:2rem 2rem 0 var(--green-soft)}.hero-visual figcaption{position:absolute;left:-2rem;bottom:2rem;display:grid;gap:.5rem;padding:1.2rem;background:var(--navy);color:var(--white);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero-ghost{position:absolute;right:-.02em;top:-.05em;color:rgba(0,126,40,.07);font-size:clamp(10rem,22vw,21rem);font-weight:900;line-height:.67;letter-spacing:-.1em;text-align:right}
+  .proof-strip{background:var(--navy);color:var(--white)}.proof-strip .container{display:grid;grid-template-columns:repeat(4,1fr)}.proof-strip span{display:grid;min-height:6.5rem;place-items:center;padding:1rem;border-left:1px solid rgba(255,255,255,.2);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-align:center;text-transform:uppercase}.proof-strip span:last-child{border-right:1px solid rgba(255,255,255,.2)}
+  .positioning{background:var(--white)}.positioning-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem)}.positioning h2{max-width:10ch;margin-top:1rem;font-size:clamp(3.5rem,7vw,7rem)}.positioning .lead{margin-bottom:1.5rem;color:var(--green);font-size:clamp(2rem,4vw,4rem);font-weight:850;letter-spacing:-.055em;line-height:.95}.positioning-grid>div:last-child>p:last-child{color:var(--muted)}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:3rem}.section-head h2{max-width:16ch;font-size:clamp(3rem,6vw,6rem)}.friction{padding-block:clamp(4rem,8vw,7rem);background:var(--green-soft)}.friction-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.friction-grid article{min-height:20rem;padding:1.6rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.friction-grid span{color:var(--green);font-size:2.6rem;font-weight:900}.friction-grid h3{margin:4rem 0 1rem;font-size:clamp(1.6rem,2.5vw,2.5rem)}.friction-grid p{color:var(--muted);font-size:1rem}
+  .operation{background:var(--white)}.operation-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:end;margin-bottom:3rem}.operation-intro h2{max-width:13ch;margin-top:1rem;font-size:clamp(3.5rem,7vw,7rem)}.operation-intro>p{max-width:30rem;color:var(--muted)}.operation-list{border-top:1px solid var(--line)}.operation-list article{display:grid;grid-template-columns:6rem minmax(14rem,.8fr) 1.2fr;gap:2rem;align-items:center;min-height:9rem;border-bottom:1px solid var(--line)}.operation-list span{color:var(--green);font-size:2.4rem;font-weight:900}.operation-list h3{font-size:clamp(1.4rem,2.4vw,2.3rem)}.operation-list p{color:var(--muted)}
+  .process{padding-block:clamp(5rem,9vw,8rem);background:var(--navy);color:var(--white)}.process-head{display:grid;grid-template-columns:.75fr 1.25fr;gap:3rem;margin-bottom:4rem}.process-head .eyebrow{color:var(--green-bright)}.process-head h2{max-width:14ch;font-size:clamp(3.4rem,7vw,7rem)}.process ol{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;border-top:1px solid rgba(255,255,255,.25);border-left:1px solid rgba(255,255,255,.25);list-style:none}.process li{min-height:23rem;padding:1.5rem;border-right:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}.step-number{color:var(--green-bright);font-size:3rem;font-weight:900}.process h3{margin:4rem 0 1rem;font-size:2rem}.process li p{color:var(--silver);font-size:1rem}.process li strong{display:block;margin-top:1.5rem;color:var(--green-bright);font-size:.78rem;line-height:1.4;text-transform:uppercase}
+  .ownership{background:var(--paper)}.ownership-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(3rem,7vw,7rem);align-items:center}.ownership h2{max-width:12ch;margin:1rem 0 2rem;font-size:clamp(3.2rem,6vw,6rem)}.ownership ul{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 2rem;margin:0;padding:0;list-style:none}.ownership li{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.95rem;font-weight:700}.ownership li::before{content:'✓';margin-right:.7rem;color:var(--green);font-weight:900}.ownership figure{position:relative;margin:0;height:38rem}.ownership figure img{width:100%;height:100%;object-fit:cover}.ownership figcaption{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(7,26,45,.92);color:var(--white)}.ownership figcaption span{padding:1.2rem;border-right:1px solid rgba(255,255,255,.25);font-weight:900;text-align:center}
+  .fit{padding-block:clamp(5rem,9vw,8rem);background:var(--green-bright)}.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem)}.fit h2{max-width:12ch;margin-top:1rem;font-size:clamp(3.2rem,6vw,6rem)}.fit ul{margin:0;padding:0;list-style:none}.fit li{padding:1.2rem 0;border-bottom:1px solid rgba(7,26,45,.3);font-size:clamp(1.2rem,2vw,1.8rem);font-weight:800;line-height:1.15}
+  .case-proof{position:relative;overflow:hidden;padding-block:clamp(5rem,9vw,8rem);background:var(--white)}.case-grid{position:relative;z-index:1;display:grid;grid-template-columns:.45fr 1.55fr;gap:clamp(3rem,8vw,8rem);align-items:start}.case-logo{display:grid;min-height:14rem;place-items:center;border:1px solid var(--line);background:var(--green-soft)}.case-logo img{width:8rem;height:8rem;object-fit:contain}.case-proof h2{max-width:15ch;margin:1rem 0 1.5rem;font-size:clamp(3rem,6vw,6rem)}.case-proof p:not(.eyebrow){max-width:48rem;color:var(--muted)}.case-proof a{display:inline-block;margin-top:2rem;color:var(--green);font-weight:850;text-decoration:none}.case-word{position:absolute;right:-.04em;bottom:-.22em;color:rgba(0,126,40,.06);font-size:clamp(10rem,25vw,24rem);font-weight:900;letter-spacing:-.1em}
+  .engagement{background:var(--paper)}.engagement-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.engagement article{display:flex;min-height:26rem;flex-direction:column;padding:2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}.engagement article.featured{background:var(--green);color:var(--white)}.engagement article>span{font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.engagement h3{margin:5rem 0 1rem;font-size:clamp(2rem,3vw,3rem)}.engagement article p{color:var(--muted)}.engagement article.featured p{color:#d8f0df}.engagement article strong{margin-top:auto;padding-top:2rem;font-size:.8rem;text-transform:uppercase}
+  .faq{padding-block:clamp(5rem,9vw,8rem);background:var(--white)}.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(3rem,8vw,8rem)}.faq h2{max-width:12ch;margin-top:1rem;font-size:clamp(3rem,5vw,5rem)}.faq-list{border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line)}.faq summary{display:flex;justify-content:space-between;gap:1rem;padding:1.4rem 0;cursor:pointer;font-size:1.05rem;font-weight:800;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary span{color:var(--green);font-size:1.5rem;transition:transform .2s}.faq details[open] summary span{transform:rotate(45deg)}.faq details p{max-width:48rem;padding:0 3rem 1.5rem 0;color:var(--muted)}
+  .final-cta{position:relative;min-height:34rem;overflow:hidden;background:var(--green);color:var(--white)}.final-cta .container{position:relative;z-index:2;display:grid;align-content:center;min-height:34rem;padding-block:4rem}.final-cta h2{max-width:14ch;margin:1rem 0 1.5rem;font-size:clamp(3.5rem,7vw,7rem)}.final-cta p:not(.eyebrow){max-width:42rem}.final-cta .button{width:max-content;margin-top:2rem}.final-cta>img{position:absolute;z-index:1;right:-18rem;bottom:-10rem;width:min(75rem,82vw);opacity:.7}.cta-word{position:absolute;right:-.02em;top:-.08em;color:rgba(255,255,255,.12);font-size:clamp(8rem,20vw,18rem);font-weight:900;letter-spacing:-.1em}
+  @media(max-width:850px){.hero-grid,.positioning-grid,.operation-intro,.process-head,.ownership-grid,.fit-grid,.case-grid,.faq-grid{grid-template-columns:1fr}.hero-grid{padding-top:4rem}.hero-visual{height:26rem}.proof-strip .container,.friction-grid,.process ol{grid-template-columns:1fr 1fr}.operation-list article{grid-template-columns:4rem 1fr}.operation-list p{grid-column:2}.engagement-grid{grid-template-columns:1fr}.ownership figure{height:28rem}}
+  @media(max-width:560px){.hero-grid{display:flex;flex-direction:column}.hero h1{font-size:3.65rem}.hero-actions{align-items:flex-start;flex-direction:column}.hero-visual{width:100%;height:22rem}.hero-visual figcaption{left:0;bottom:0}.proof-strip .container,.friction-grid,.process ol{grid-template-columns:1fr}.proof-strip span{border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}.friction-grid article,.process li{min-height:18rem}.operation-list article{grid-template-columns:3rem 1fr;gap:1rem}.operation-list p{grid-column:1/3}.ownership ul{grid-template-columns:1fr}.ownership figure{height:23rem}.case-logo{min-height:10rem}.case-logo img{width:5rem;height:5rem}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
