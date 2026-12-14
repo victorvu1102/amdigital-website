@@ -1,7 +1,7 @@
 ---
 title: SEO, AEO & GEO
 eyebrow: Specialist service
-summary: One connected visibility strategy for Google rankings, AI answer citations and brand recommendations across ChatGPT, Perplexity and Gemini.
+summary: One connected visibility strategy for Google rankings, AI answer citations and brand recommendations across leading search engines and AI assistants.
 number: "02"
 audience: ["All industries", "Market entry", "B2B", "SaaS & tech"]
 deliverables: ["Search and intent research", "Topical authority mapping", "Content cluster architecture", "On-page optimization", "Authority and link-building programs"]

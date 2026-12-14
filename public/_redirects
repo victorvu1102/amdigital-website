@@ -1,3 +1,5 @@
 /insights /blog/ 301
 /insights/ /blog/ 301
 /insights/* /blog/:splat 301
+/case-studies/perplexity/ /case-studies/juicebox/ 301
+/case-studies/perplexity /case-studies/juicebox/ 301

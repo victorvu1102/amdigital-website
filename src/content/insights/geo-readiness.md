@@ -8,7 +8,7 @@ topic: GEO
 readingTime: 6 min read
 ---
 
-AI discovery rewards brands that are easy to understand, verify and connect to a category. That starts long before a buyer asks ChatGPT, Gemini or Perplexity for a recommendation.
+AI discovery rewards brands that are easy to understand, verify and connect to a category. That starts long before a buyer asks an AI assistant for a recommendation.
 
 ## Build a clear entity
 
